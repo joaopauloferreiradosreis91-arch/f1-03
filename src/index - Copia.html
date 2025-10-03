@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carros de Fórmula 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff0000">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #111;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff0000;
+    }
+
+    .carros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .carro {
+      background: #222;
+      padding: 15px;
+      border-radius: 8px;
+      width: 220px;
+      transition: transform 0.2s;
+    }
+
+    .carro:hover {
+      transform: scale(1.05);
+    }
+
+    .carro img {
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #descricao {
+      max-width: 600px;
+      margin: 40px auto 0;
+      padding: 20px;
+      background-color: #222;
+      border-radius: 8px;
+      display: none;
+      text-align: left;
+    }
+
+    #descricao h2 {
+      color: #ff0000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Carros da Fórmula 1</h1>
+  <p>Alguns carros icônicos da categoria</p>
+
+  <div class="carros">
+    <div class="carro">
+      <img 
+        src="2022_Miami_GP_-_Red_Bull_RB18_of_Sergio_Pérez (1).jpg" 
+        alt="Red Bull RB18"
+        data-nome="Red Bull RB18"
+        data-descricao="O RB18 foi o carro de Fórmula 1 da Red Bull Racing para a temporada de 2022, pilotado por Max Verstappen e Sergio Pérez. Projetado por Adrian Newey, conquistou os campeonatos de pilotos e construtores com um design focado no efeito solo."
+      >
+      <h3>Red Bull RB18</h3>
+      <p>Campeão de 2022 com Verstappen</p>
+    </div>
+
+    <div class="carro">
+      <img 
+        src="miami-usa-07th-may-2022-charles-leclerc-mon-ferrari-f1-75-07052022-formula-1-world-championship-rd-5-miami-grand-prix-miami-florida-usa-qualifying-day-photo-credit-should-read-xpbpress-association-imag.jpg" 
+        alt="Ferrari F1-75"
+        data-nome="Ferrari F1-75"
+        data-descricao="O Ferrari F1-75 foi o carro da Scuderia Ferrari em 2022, comemorando os 75 anos da marca. Trazia um conceito de efeito-solo, pneus de 18 polegadas e visual que remetia a carros históricos da equipe."
+      >
+      <h3>Ferrari F1-75</h3>
+      <p>Carro da temporada 2022</p>
+    </div>
+
+    <div class="carro">
+      <img 
+        src="images (4).jpg" 
+        alt="Mercedes W13"
+        data-nome="Mercedes W13"
+        data-descricao="O Mercedes W13 foi o carro da equipe para a temporada de 2022. Sofreu com problemas de porpoising e teve dificuldades para ser competitivo, encerrando um longo domínio da equipe na era híbrida."
+      >
+      <h3>Mercedes W13</h3>
+      <p>Mercedes da era híbrida</p>
+    </div>
+  </div>
+
+  <!-- Container para mostrar a descrição ao clicar -->
+  <div id="descricao">
+    <h2 id="titulo-carro"></h2>
+    <p id="texto-carro"></p>
+  </div>
+
+  <script>
+    // Registrar o Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log("Service Worker registrado"))
+        .catch(err => console.log("Erro no SW:", err));
+    }
+
+    // Mostrar a descrição ao clicar na imagem
+    const imagens = document.querySelectorAll(".carro img");
+    const descricaoBox = document.getElementById("descricao");
+    const tituloCarro = document.getElementById("titulo-carro");
+    const textoCarro = document.getElementById("texto-carro");
+
+    imagens.forEach(img => {
+      img.addEventListener("click", () => {
+        const nome = img.dataset.nome;
+        const descricao = img.dataset.descricao;
+
+        tituloCarro.textContent = nome;
+        textoCarro.textContent = descricao;
+        descricaoBox.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>
